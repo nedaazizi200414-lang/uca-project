@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Project</title>
+  <style>
+  *{
+    margin:0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+    body{
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100vw;
+      height: 100vw;
+      background: #246919;
+    }
+    .calculator{
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      height: 750px;
+      margin-top: 300px;
+      background: black;
+      padding: 25px;
+      border-radius: px;
+      box-shadow: 1px 5px 15px rgba(0,0,0,0.17);
+    }
+     input:not(.text){
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      margin: 10px;
+      font-size: 25px;
+      font-weight: 500;
+      transition: all 0.2s ease-in-out;
+      border: 0;
+      background: #201c1c;
+      color: white;
+      cursor: pointer;
+    }
+    input:hover:not(.text,.operator){
+      background:#faba2b;
+      color: black;
+    }
+    .operator{
+      background: grey;
+      color: black;
+      
+    }
+    .operator:hover{
+      background:#246919;
+      color: black;
+    }
+    .output .text{
+      width: 340px;
+      height: 50px;
+      padding:0 25px 0 0;
+      text-align: right;
+      margin-top: 100px;
+      margin-bottom: 15px;
+      font-size: 40px;
+      border: none;
+      outline: none;
+      color: white;
+      background: black;
+      border-bottom: 1.5px solid grey;
+      border-radius: 0px;
+      caret-color:#faba2b;
+      
+    }
+    
+    .calculator .equal{
+      width: 135px;
+      border-radius: 30px;
+      color: white;
+      background:#faba2b;
+    }
+  </style>
+</head>
+<body>
+<div class="calculator">
+  <div class="output">
+    <center>
+    <input type="text" class="text" placeholder="" value=""/>
+    <div>
+      <input style=" background: #353535; color:white;"type="button" value="AC" class="operator AC">
+   <input style=" background: #353535; color:white;" type="button" value="⌫" class="operator DEL">
+   <input style=" background: #353535; color:white;" type="button" value="%" class="operator val">
+   <input style=" background: grey; color:black;" type="button" value="/" class="operator val">
+    </div>
+  <div>
+      <input type="button" value="7" class="val">
+   <input type="button" value="8" class="val">
+   <input type="button" value="9" class="val">
+   <input style=" background: grey; color:black;"type="button" value="*" class="operator val">
+    </div>
+    
+  <div>
+      <input type="button" value="4" class="val">
+   <input type="button" value="5" class="val">
+   <input type="button" value="6" class="val">
+   <input style=" background: grey; color:black;" type="button" value="-" class="operator val">
+    </div>
+    
+  <div>
+      <input type="button" value="1" class="val">
+   <input type="button" value="2" class="val">
+   <input type="button" value="3" class="val">
+   <input style=" background: grey; color:black;" type="button" value="+" class="operator val">
+    </div>
+  <div>
+      <input type="button" value="." class="operator val">
+   <input type="button" value="0" class="val">
+   <input type="button" value="=" class=" equal operator">
+   
+    </div>
+    </div>
+    </center>
+</div>
+<script>
+const output = document.querySelector(".text");
+const vals = document.querySelectorAll(".val");
+const clearBtn = document.querySelector(".AC");
+const deleteBtn = document.querySelector(".DEL");
+const equalBtn = document.querySelector(".equal");
+
+vals.forEach((val) => {
+  val.addEventListener("click", () => {
+    output.value += val.value;
+  });
+});
+
+clearBtn.addEventListener("click", () => {
+  output.value = "";
+});
+
+deleteBtn.addEventListener("click", () => {
+  output.value = output.value.slice(0, -1);  
+});
+
+equalBtn.addEventListener("click", () => {
+  try {
+    output.value = eval(output.value);
+  } catch (e) {
+    output.value = "Error";
+  }
+});
+
+ /* const output = document.querySelectorAll(".text");
+  const vals = document.querySelectorAll(".val");
+  const clearBtn =document.querySelectorAll(".AC");
+ const deleteBtn =document.querySelectorAll(".DEL");
+ const equalBtn =document.querySelectorAll(".equal");
+ vals.forEach((val) => {
+   val.addEventListener("click", () => {
+     output.value += val.value;
+   });
+ });
+ clearBtn.addEventListener("click", () => {
+   output.value="";
+ });
+deleteBtn.addEventListener("click", () => {
+   output.value= output.value.slice(0,-1);  
+ });
+equalBtn.addEventListener("click", () => {
+   output.value= eval(output.value);  
+ });*/
+ </script>
+</body>
+</html>
